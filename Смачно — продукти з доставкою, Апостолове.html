@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Смачно — продукти з доставкою, Апостолове</title>
+<meta name="claude:search" content="Демо-сайт місцевого продуктового магазину «Смачно» в Апостоловому. Каталог з фото, цінами й наявністю, кошик із замовленням, доставка по місту та по всій Україні. Прихована адмінка з логіном для власника: замовлення й керування товарами. Світлий інтерфейс із синім брендовим кольором.">
+<style>
+:root{--bg:#f2f3f7;--surface:#fff;--text:#161a2b;--muted:#69708a;--brand:#1c2f7a;--brand2:#e8ecfa;--green:#1b8a4a;--red:#c62f2b;--line:#e0e3ec;--tile:#eceff6;--onb:#fff;color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#f2f3f7;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg)!important;color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--surface);z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{max-width:1060px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:10px}
+.logo{font:italic 700 28px Georgia,serif;color:var(--brand);margin-right:auto;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.hbtn{border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:9px 13px;font:inherit;font-size:14px;cursor:pointer}
+.cartbtn{background:var(--brand);color:var(--onb);border-color:var(--brand);font-weight:600}
+main{max-width:1060px;margin:0 auto;padding:16px}
+.strip{background:var(--brand);color:var(--onb);border-radius:10px;padding:14px 16px;margin-bottom:14px;display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px}
+.strip b{font-weight:700}
+.tools{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.search{flex:1;min-width:200px;padding:11px 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+select.sel{padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--text);font:inherit}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);border-radius:8px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{background:var(--brand);border-color:var(--brand);color:var(--onb)}
+.chk{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--muted);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1/1;background:var(--tile);display:flex;align-items:center;justify-content:center;color:var(--muted);cursor:pointer;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover}
+.card .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.card h3{margin:0;font-size:15px;font-weight:600;line-height:1.3;cursor:pointer}
+.w{font-size:13px;color:var(--muted)}
+.price{font-size:19px;font-weight:700;margin-top:auto;padding-top:6px}
+.st{font-size:13px;font-weight:600}.in{color:var(--green)}.out{color:var(--red)}
+.btn{width:100%;border:0;border-radius:8px;padding:11px;font:inherit;font-weight:600;background:var(--brand);color:var(--onb);cursor:pointer;margin-top:6px}
+.btn:disabled{background:var(--tile);color:var(--muted);cursor:not-allowed}
+.btn.sec{background:var(--brand2);color:var(--brand)}
+.btn.del{background:none;color:var(--red);border:1px solid var(--line)}
+.step{display:flex;align-items:center;justify-content:space-between;margin-top:6px;background:var(--brand2);border-radius:8px}
+.step button{width:44px;height:42px;border:0;background:none;color:var(--brand);font-size:22px;cursor:pointer}
+.step span{font-weight:700}
+.empty{padding:30px 0;text-align:center;color:var(--muted)}
+footer{margin-top:36px;background:var(--surface);border-top:1px solid var(--line)}
+.foot{max-width:1060px;margin:0 auto;padding:26px 16px 30px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:22px}
+footer h3{margin:0 0 8px;font-size:17px}footer p{margin:4px 0;font-size:15px}footer a{color:var(--brand)}
+.copy{max-width:1060px;margin:0 auto;padding:0 16px 20px;font-size:13px;color:var(--muted)}
+.ov{position:fixed;inset:0;background:rgba(10,12,25,.55);z-index:40;display:none}.ov.open{display:block}
+.panel{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--surface);z-index:50;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}
+.panel.wide{width:min(620px,100%)}.panel.open{display:flex}
+.ph2{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ph2 h2{margin:0;font-size:18px}
+.x{border:0;background:none;color:var(--text);font-size:28px;cursor:pointer;line-height:1}
+.pbody{flex:1;overflow-y:auto;padding:14px 16px}
+.pfoot{border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px))}
+.line{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.line img,.line .th{width:50px;height:50px;border-radius:8px;object-fit:cover;background:var(--tile);flex:none}
+.line .t{flex:1;font-size:15px}.line .t small{display:block;color:var(--muted)}
+.line .step{margin:0;width:110px}.line .step button{width:34px;height:34px;font-size:18px}
+.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;margin-bottom:8px}
+.tot.s{font-weight:400;font-size:15px;margin-bottom:4px}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+.f{width:100%;padding:11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.ok{text-align:center;padding:40px 10px}.ok h3{margin:0 0 8px}
+.big{width:100%;aspect-ratio:1/1;max-height:380px;background:var(--tile);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--muted);overflow:hidden;margin-bottom:12px}
+.big img{width:100%;height:100%;object-fit:cover}
+.pd h2{margin:6px 0;font-size:22px}.pd .price{font-size:26px}.pd p{color:var(--muted)}
+.ai{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--bg)}
+.ai .top{display:flex;gap:12px;align-items:center;margin-bottom:6px}
+.ai .top img,.ai .top .th{width:72px;height:72px;border-radius:8px;object-fit:cover;background:var(--tile);flex:none}
+.ai .r{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ai .r2{display:flex;align-items:center;gap:12px;margin-top:8px;flex-wrap:wrap}
+.fl{display:inline-block;padding:8px 12px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;background:var(--surface)}
+.fl input{display:none}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs .hbtn.on{background:var(--brand);color:var(--onb);border-color:var(--brand)}
+.rad{display:flex;gap:8px;margin-top:4px}
+.rad label{flex:1;margin:0;padding:10px;border:1px solid var(--line);border-radius:8px;color:var(--text);cursor:pointer;display:flex;gap:6px;align-items:flex-start;font-size:14px}
+.rad label.on{border-color:var(--brand);background:var(--brand2)}
+.ord{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;background:var(--bg);font-size:14px}
+.ord.new{border-color:var(--brand)}
+.ord .h{display:flex;justify-content:space-between;gap:8px;font-weight:700;margin-bottom:6px}
+.ord p{margin:3px 0}.ord ul{margin:6px 0;padding-left:18px}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;background:var(--brand2);color:var(--brand)}
+.tag.d{background:#e3f4ea;color:var(--green)}
+.ord .r2{display:flex;gap:8px;margin-top:8px}.ord .r2 .btn{margin:0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<div class="logo" id="logo">Смачно</div>
+<button class="hbtn" id="support" type="button">Підтримка</button>
+<button class="hbtn cartbtn" id="openCart" type="button">Кошик <span id="cnt">0</span></button>
+</div></header>
+
+<main>
+<div class="strip"><span><b>Доставка</b> по місту та по всій Україні</span><span><b>Графік</b> щодня 8:00–21:00</span><span><b>Оплата</b> при отриманні</span></div>
+<div class="tools">
+<input class="search" id="q" type="search" placeholder="Пошук товарів" aria-label="Пошук товарів">
+<select class="sel" id="sort" aria-label="Сортування"><option value="0">За замовчуванням</option><option value="1">Спочатку дешевші</option><option value="2">Спочатку дорожчі</option></select>
+</div>
+<div class="chips" id="chips"></div>
+<label class="chk"><input type="checkbox" id="onlyIn"> Тільки в наявності</label>
+<div class="grid" id="grid"></div>
+<div class="empty" id="none" hidden>Нічого не знайдено. Спробуйте інший запит.</div>
+</main>
+
+<footer id="contacts">
+<div class="foot">
+<div><h3>Контакти</h3><p>вул. Дмитра Яворницького, 2а, Апостолове, Дніпропетровська область, 53800</p><p><a href="tel:+380971011467">097 101 1467</a></p><p>Щодня з 8:00 до 21:00</p></div>
+<div><h3>Доставка й оплата</h3><p>По Апостоловому: від 100 грн, безкоштовно від 600 грн.</p><p>По всій Україні: Новою поштою у відділення, вартість за тарифом перевізника.</p><p>Оплата при отриманні.</p></div>
+<div><h3>Як нас знайти</h3><p><a href="https://www.google.com/maps/search/?api=1&amp;query=%D0%B2%D1%83%D0%BB.+%D0%94%D0%BC%D0%B8%D1%82%D1%80%D0%B0+%D0%AF%D0%B2%D0%BE%D1%80%D0%BD%D0%B8%D1%86%D1%8C%D0%BA%D0%BE%D0%B3%D0%BE+2%D0%B0+%D0%90%D0%BF%D0%BE%D1%81%D1%82%D0%BE%D0%BB%D0%BE%D0%B2%D0%B5" target="_blank" rel="noopener">Прокласти маршрут в Google Maps</a></p><p><a href="https://www.instagram.com/smachno_apostolove" target="_blank" rel="noopener">Ми в Instagram</a></p></div>
+</div>
+<div class="copy">© Смачно, Апостолове</div>
+</footer>
+
+<div class="ov" id="ov"></div>
+<aside class="panel" id="cart" aria-label="Кошик"><div class="ph2"><h2>Кошик</h2><button class="x" data-close type="button" aria-label="Закрити">×</button></div><div class="pbody" id="cbody"></div><div class="pfoot" id="cfoot"></div></aside>
+<aside class="panel" id="prod" aria-label="Товар"><div class="ph2"><h2>Товар</h2><button class="x" data-close type="button" aria-label="Закрити">×</button></div><div class="pbody pd" id="pbody"></div><div class="pfoot" id="pfoot"></div></aside>
+<aside class="panel wide" id="admin" aria-label="Адмінка"><div class="ph2"><h2>Адмінка</h2><button class="x" data-close type="button" aria-label="Закрити">×</button></div>
+<div class="pbody">
+<div id="aLogin"><label style="margin-top:0">Логін</label><input class="f" id="lgU" autocomplete="username" autocapitalize="none"><label>Пароль</label><input class="f" id="lgP" type="password" autocomplete="current-password"><button class="btn" id="lgGo" type="button">Увійти</button><p class="note" id="lgErr" style="color:var(--red)" hidden>Невірний логін або пароль.</p></div>
+<div id="aMain" hidden>
+<div class="tabs"><button class="hbtn on" id="tabO" type="button">Замовлення</button><button class="hbtn" id="tabG" type="button">Товари</button><button class="hbtn" id="lgOut" type="button" style="margin-left:auto">Вийти</button></div>
+<div id="olist"></div>
+<div id="gpane" hidden><button class="btn" id="addItem" type="button" style="margin:0 0 12px">Додати товар</button><div id="alist"></div><button class="btn sec" id="reset" type="button">Скинути до початкових</button><p class="note" id="anote">Зміни зберігаються лише в цьому браузері.</p></div>
+</div></div></aside>
+
+<script>
+var KEY="smachno_demo_v3";
+var DEF=[
+{n:"Хліб «Київський»",w:"650 г",p:28,c:"Хліб",a:true,d:"Підовий хліб із пшеничного борошна. Випікається щодня.",img:""},
+{n:"Батон нарізний",w:"400 г",p:24,c:"Хліб",a:true,d:"М’який батон, нарізаний скибками.",img:""},
+{n:"Молоко 2,5%",w:"900 мл",p:42,c:"Молочне",a:true,d:"Пастеризоване молоко, жирність 2,5%.",img:""},
+{n:"Сир кисломолочний",w:"350 г",p:68,c:"Молочне",a:false,d:"Домашній сир, жирність 5%.",img:""},
+{n:"Яйця курячі",w:"10 шт.",p:55,c:"Молочне",a:true,d:"Яйця категорії С1.",img:""},
+{n:"Яблука",w:"1 кг",p:36,c:"Овочі та фрукти",a:true,d:"Місцеві яблука, ціна за кілограм.",img:""},
+{n:"Помідори",w:"1 кг",p:70,c:"Овочі та фрукти",a:false,d:"Свіжі помідори, ціна за кілограм.",img:""},
+{n:"Ковбаса варена",w:"1 кг",p:210,c:"М’ясо",a:true,d:"Варена ковбаса вищого гатунку, ціна за кілограм.",img:""}
+];
+var OKEY="smachno_orders_v3",orders=[],authed=false,dlv="local",items,cart={},cat="Усе",query="",sortM="0",onlyIn=false;
+function $(i){return document.getElementById(i)}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;")}
+function load(){try{var s=localStorage.getItem(KEY);if(s){items=JSON.parse(s);return}}catch(e){}items=JSON.parse(JSON.stringify(DEF))}
+function loadO(){try{orders=JSON.parse(localStorage.getItem(OKEY)||"[]")||[]}catch(e){orders=[]}}
+function saveO(){try{localStorage.setItem(OKEY,JSON.stringify(orders))}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items));$("anote").textContent="Зміни зберігаються лише в цьому браузері."}catch(e){$("anote").textContent="Не вдалося зберегти: можливо, забагато фото. Зменшіть їх кількість."}}
+var IMG='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></svg>';
+function pic(x){return x.img?'<img src="'+x.img+'" alt="'+esc(x.n)+'">':IMG}
+function cats(){var c=["Усе"];items.forEach(function(x){if(x.c&&c.indexOf(x.c)<0)c.push(x.c)});return c}
+function count(){return Object.keys(cart).reduce(function(s,k){return s+(items[k]&&items[k].a?cart[k]:0)},0)}
+function ctl(i,full){var q=cart[i]||0;if(!q)return '<button class="btn" type="button" data-add="'+i+'">В кошик</button>';return '<div class="step"><button type="button" data-dec="'+i+'" aria-label="Менше">−</button><span>'+q+'</span><button type="button" data-add="'+i+'" aria-label="Більше">+</button></div>'}
+function renderChips(){$("chips").innerHTML=cats().map(function(c){return '<button type="button" class="chip'+(c===cat?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>'}).join("")}
+function renderGrid(){
+var idx=[];items.forEach(function(x,i){if(cat!=="Усе"&&x.c!==cat)return;if(onlyIn&&!x.a)return;if(query&&x.n.toLowerCase().indexOf(query)<0)return;idx.push(i)});
+if(sortM==="1")idx.sort(function(a,b){return items[a].p-items[b].p});
+if(sortM==="2")idx.sort(function(a,b){return items[b].p-items[a].p});
+$("grid").innerHTML=idx.map(function(i){var x=items[i];
+return '<div class="card"><div class="ph" data-open="'+i+'">'+pic(x)+'</div><div class="b"><h3 data-open="'+i+'">'+esc(x.n)+'</h3><div class="w">'+esc(x.w)+'</div><div class="st '+(x.a?'in':'out')+'">'+(x.a?'В наявності':'Немає в наявності')+'</div><div class="price">'+x.p+' грн</div>'+(x.a?ctl(i):'<button class="btn" type="button" disabled>Немає в наявності</button>')+'</div></div>'}).join("");
+$("none").hidden=idx.length>0}
+function renderProd(i){var x=items[i];if(!x)return;
+$("pbody").innerHTML='<div class="big">'+pic(x)+'</div><div class="st '+(x.a?'in':'out')+'">'+(x.a?'В наявності':'Немає в наявності')+'</div><h2>'+esc(x.n)+'</h2><div class="w">'+esc(x.c)+(x.w?' · '+esc(x.w):'')+'</div><p>'+esc(x.d)+'</p><div class="price">'+x.p+' грн</div>';
+$("pfoot").innerHTML=x.a?ctl(i):'<button class="btn" type="button" disabled>Немає в наявності</button>'}
+var curP=-1;
+function renderCart(){
+var keys=Object.keys(cart).filter(function(k){return cart[k]>0&&items[k]&&items[k].a});
+$("cnt").textContent=count();
+if(!keys.length){$("cbody").innerHTML='<div class="empty">У кошику поки порожньо.</div>';$("cfoot").innerHTML='<button class="btn sec" data-close type="button">До каталогу</button>';return}
+var sum=0;
+var h=keys.map(function(k){var x=items[k];sum+=x.p*cart[k];return '<div class="line">'+(x.img?'<img src="'+x.img+'" alt="">':'<div class="th"></div>')+'<div class="t">'+esc(x.n)+'<small>'+x.p+' грн × '+cart[k]+' = '+x.p*cart[k]+' грн</small></div><div class="step"><button type="button" data-dec="'+k+'" aria-label="Менше">−</button><span>'+cart[k]+'</span><button type="button" data-add="'+k+'" aria-label="Більше">+</button></div></div>'}).join("");
+var ua=dlv==="ua",del=ua?0:(sum>=600?0:100);
+h+='<label>Доставка</label><div class="rad"><label class="'+(ua?'':'on')+'"><input type="radio" name="dlv" value="local"'+(ua?'':' checked')+'>По Апостоловому</label><label class="'+(ua?'on':'')+'"><input type="radio" name="dlv" value="ua"'+(ua?' checked':'')+'>По всій Україні</label></div><label>ПІБ</label><input class="f" id="oN" autocomplete="name" placeholder="Прізвище, ім’я, по батькові"><label>Телефон</label><input class="f" id="oP" type="tel" autocomplete="tel" placeholder="097 000 0000"><label>'+(ua?'Місто':'Адреса доставки')+'</label>'+(ua?'<input class="f" id="oCity" autocomplete="address-level2" placeholder="Місто або село"><label>Відділення Нової пошти або адреса</label>':'')+'<input class="f" id="oA" autocomplete="street-address" placeholder="'+(ua?'№ відділення або вулиця, будинок':'Вулиця, будинок, квартира')+'"><label>Коментар до замовлення</label><textarea class="f" id="oC" rows="2"></textarea>';
+var keep={};["oN","oP","oA","oC","oCity"].forEach(function(id){if($(id))keep[id]=$(id).value});
+$("cbody").innerHTML=h;for(var id in keep)$(id).value=keep[id];
+$("cfoot").innerHTML='<div class="tot s"><span>Товари</span><span>'+sum+' грн</span></div><div class="tot s"><span>Доставка</span><span>'+(ua?'за тарифом перевізника':(del?del+' грн':'безкоштовно'))+'</span></div><div class="tot"><span>Разом</span><span>'+(sum+del)+' грн'+(ua?' + доставка':'')+'</span></div><button class="btn" id="send" type="button">Оформити замовлення</button><p class="note" id="err" style="color:var(--red)" hidden></p>'}
+function renderAdmin(){
+$("alist").innerHTML=items.map(function(x,i){return '<div class="ai"><div class="top">'+(x.img?'<img src="'+x.img+'" alt="">':'<div class="th"></div>')+'<div style="flex:1"><label style="margin-top:0">Назва</label><input class="f" data-f="n" data-i="'+i+'" value="'+esc(x.n)+'"></div></div>'+
+'<div class="r"><div><label>Ціна, грн</label><input class="f" type="number" min="0" data-f="p" data-i="'+i+'" value="'+x.p+'"></div><div><label>Вага або кількість</label><input class="f" data-f="w" data-i="'+i+'" value="'+esc(x.w)+'"></div></div>'+
+'<label>Категорія</label><input class="f" data-f="c" data-i="'+i+'" value="'+esc(x.c)+'">'+
+'<label>Опис</label><textarea class="f" rows="2" data-f="d" data-i="'+i+'">'+esc(x.d)+'</textarea>'+
+'<div class="r2"><label class="fl">Змінити фото<input type="file" accept="image/*" data-photo="'+i+'"></label>'+(x.img?'<button class="hbtn" type="button" data-rmphoto="'+i+'">Прибрати фото</button>':'')+'<label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" data-f="a" data-i="'+i+'"'+(x.a?' checked':'')+'> В наявності</label></div>'+
+'<button class="btn del" type="button" data-del="'+i+'">Видалити товар</button></div>'}).join("")}
+function all(){renderChips();renderGrid();renderCart();renderAdmin()}
+function open(id){$("ov").classList.add("open");$(id).classList.add("open")}
+function closeAll(){$("ov").classList.remove("open");["cart","prod","admin"].forEach(function(i){$(i).classList.remove("open")})}
+function refresh(){renderGrid();renderCart();if(curP>=0)renderProd(curP)}
+document.addEventListener("click",function(e){
+var t=e.target.closest("[data-cat],[data-add],[data-dec],[data-close],[data-open],[data-rmphoto],[data-del]");if(!t)return;var d=t.dataset;
+if(d.cat!==undefined){cat=d.cat;renderChips();renderGrid()}
+if(d.add!==undefined){cart[d.add]=(cart[d.add]||0)+1;refresh()}
+if(d.dec!==undefined){cart[d.dec]=Math.max(0,(cart[d.dec]||0)-1);refresh()}
+if(d.close!==undefined)closeAll();
+if(d.open!==undefined){curP=Number(d.open);renderProd(curP);open("prod")}
+if(d.rmphoto!==undefined){items[d.rmphoto].img="";save();renderAdmin();refresh()}
+if(d.del!==undefined){if(!confirm("Видалити цей товар?"))return;items.splice(Number(d.del),1);cart={};curP=-1;save();all()}
+});
+$("ov").onclick=closeAll;
+$("openCart").onclick=function(){renderCart();open("cart")};
+$("support").onclick=function(){$("contacts").scrollIntoView()};
+$("q").oninput=function(){query=this.value.trim().toLowerCase();renderGrid()};
+$("sort").onchange=function(){sortM=this.value;renderGrid()};
+$("onlyIn").onchange=function(){onlyIn=this.checked;renderGrid()};
+var taps=0,tm=null;
+$("logo").onclick=function(){taps++;clearTimeout(tm);tm=setTimeout(function(){taps=0},1500);if(taps>=5){taps=0;showAdmin();if(authed)tab(true);open("admin")}};
+document.addEventListener("change",function(e){var t=e.target,d=t.dataset;
+if(d.f&&d.i!==undefined){var it=items[d.i];if(d.f==="p")it.p=Number(t.value)||0;else if(d.f==="a")it.a=t.checked;else it[d.f]=t.value;save();renderChips();refresh()}
+if(d.photo!==undefined&&t.files&&t.files[0]){var f=t.files[0],i=d.photo,r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var m=640,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);items[i].img=c.toDataURL("image/jpeg",.75);save();renderAdmin();refresh()};im.src=r.result};r.readAsDataURL(f)}});
+$("addItem").onclick=function(){items.unshift({n:"Новий товар",w:"",p:0,c:"Інше",a:true,d:"",img:""});cart={};save();all()};
+$("reset").onclick=function(){if(!confirm("Скинути всі зміни?"))return;items=JSON.parse(JSON.stringify(DEF));cart={};save();all()};
+document.addEventListener("change",function(e){if(e.target.name==="dlv"){dlv=e.target.value;renderCart()}});
+document.addEventListener("click",function(e){
+if(e.target.id!=="send")return;
+var ua=dlv==="ua";
+if(!$("oN").value.trim()||!$("oP").value.trim()||!$("oA").value.trim()||(ua&&!$("oCity").value.trim())){$("err").textContent=ua?"Вкажіть ПІБ, телефон, місто та відділення.":"Вкажіть ПІБ, телефон і адресу доставки.";$("err").hidden=false;return}
+var sum=0,lines=[];Object.keys(cart).forEach(function(k){if(cart[k]>0&&items[k]&&items[k].a){sum+=items[k].p*cart[k];lines.push({n:items[k].n,q:cart[k],p:items[k].p})}});
+loadO();
+var o={id:orders.length?orders[orders.length-1].id+1:1,t:new Date().toLocaleString("uk-UA"),name:$("oN").value.trim(),phone:$("oP").value.trim(),dl:dlv,city:ua?$("oCity").value.trim():"",addr:$("oA").value.trim(),cm:$("oC").value.trim(),lines:lines,sum:sum,del:ua?-1:(sum>=600?0:100),st:"new"};
+orders.push(o);saveO();renderOrders();
+cart={};refresh();
+$("cbody").innerHTML='<div class="ok"><h3>Замовлення №'+o.id+' прийнято</h3><p>Ми зателефонуємо вам найближчим часом, щоб підтвердити доставку.</p></div>';
+$("cfoot").innerHTML='<button class="btn sec" data-close type="button">Закрити</button>'});
+
+/* адмінка: вхід і замовлення */
+function showAdmin(){$("aLogin").hidden=authed;$("aMain").hidden=!authed;if(authed){renderOrders();renderAdmin()}}
+function tab(o){$("olist").hidden=!o;$("gpane").hidden=o;$("tabO").classList.toggle("on",o);$("tabG").classList.toggle("on",!o)}
+function renderOrders(){loadO();var n=orders.filter(function(o){return o.st==="new"}).length;$("tabO").textContent="Замовлення"+(n?" ("+n+")":"");
+if(!orders.length){$("olist").innerHTML='<div class="empty">Замовлень поки немає.</div>';return}
+$("olist").innerHTML=orders.slice().reverse().map(function(o){var i=orders.indexOf(o);
+return '<div class="ord'+(o.st==="new"?' new':'')+'"><div class="h"><span>№'+o.id+' · '+esc(o.t)+'</span><span class="tag'+(o.st==="new"?'':' d')+'">'+(o.st==="new"?'Нове':'Виконано')+'</span></div>'+
+'<p><b>'+esc(o.name)+'</b>, <a href="tel:'+esc(o.phone)+'">'+esc(o.phone)+'</a></p>'+
+'<p>'+(o.dl==="ua"?'По Україні: '+esc(o.city)+', ':'По місту: ')+esc(o.addr)+'</p>'+(o.cm?'<p>Коментар: '+esc(o.cm)+'</p>':'')+
+'<ul>'+o.lines.map(function(l){return '<li>'+esc(l.n)+' × '+l.q+' = '+l.p*l.q+' грн</li>'}).join("")+'</ul>'+
+'<p><b>Товари: '+o.sum+' грн</b>'+(o.del<0?' + доставка за тарифом':(o.del?' + доставка '+o.del+' грн':', доставка безкоштовно'))+'</p>'+
+'<div class="r2">'+(o.st==="new"?'<button class="btn" type="button" data-odone="'+i+'">Виконано</button>':'')+'<button class="btn del" type="button" data-odel="'+i+'">Видалити</button></div></div>'}).join("")}
+document.addEventListener("click",function(e){var t=e.target.closest("[data-odone],[data-odel]");if(!t)return;loadO();var d=t.dataset;
+if(d.odone!==undefined&&orders[d.odone])orders[d.odone].st="done";
+if(d.odel!==undefined){if(!confirm("Видалити замовлення?"))return;orders.splice(Number(d.odel),1)}
+saveO();renderOrders()});
+$("tabO").onclick=function(){tab(true)};$("tabG").onclick=function(){tab(false)};
+$("lgGo").onclick=function(){if($("lgU").value.trim().toLowerCase()==="смачно"&&$("lgP").value==="111"||$("lgU").value.trim().toLowerCase()==="smachno"&&$("lgP").value==="111"){authed=true;$("lgErr").hidden=true;$("lgP").value="";showAdmin();tab(true)}else $("lgErr").hidden=false};
+$("lgP").onkeydown=function(e){if(e.key==="Enter")$("lgGo").click()};
+$("lgOut").onclick=function(){authed=false;showAdmin();closeAll()};
+loadO();load();all();
+</script>
+</body>
+</html>
